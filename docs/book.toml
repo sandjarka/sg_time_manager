@@ -1,0 +1,5 @@
+[book]
+title = "Time Manager"
+description = "Documentation for the Time Manager add-on for Godot"
+language = "en"
+src = "pages"

@@ -1,0 +1,42 @@
+<script>
+    function gdscript(highlighter) {
+        return {
+            name: 'GDScript',
+            aliases: ['godot'],
+            keywords: {
+                keyword: 'abstract and as assert await breakpoint break class class_name '
+                    + 'const continue elif else enum extends for func if in is match '
+                    + 'not or pass return self signal static super var void when while',
+                literal: 'true false null PI TAU INF NAN',
+                built_in: 'bool int float String StringName NodePath Array Dictionary '
+                    + 'Variant Callable Signal Vector2 Vector3 Vector4 Vector2i Vector3i '
+                    + 'Vector4i Rect2 Rect2i Color Basis Transform2D Transform3D '
+                    + 'Quaternion load preload print push_error push_warning range',
+            },
+            contains: [
+                highlighter.HASH_COMMENT_MODE,
+                { className: 'meta', begin: /@[a-zA-Z_]\w*/ },
+                { className: 'string', begin: /"""/, end: /"""/, contains: [highlighter.BACKSLASH_ESCAPE] },
+                { className: 'string', begin: /'''/, end: /'''/, contains: [highlighter.BACKSLASH_ESCAPE] },
+                highlighter.QUOTE_STRING_MODE,
+                highlighter.APOS_STRING_MODE,
+                { className: 'number', begin: /\b0(?:x[0-9a-fA-F_]+|b[01_]+)/ },
+                { className: 'number', begin: /\b\d[\d_]*(?:\.[\d_]+)?(?:[eE][+-]?[\d_]+)?/ },
+            ],
+        };
+    }
+
+    // Register the language after Highlight.js loads and before mdBook highlights blocks.
+    function registerGDScript(event) {
+        if (event.target.tagName !== 'SCRIPT' || !window.hljs) {
+            return;
+        }
+
+        if (!window.hljs.getLanguage('gdscript')) {
+            window.hljs.registerLanguage('gdscript', gdscript);
+        }
+        document.removeEventListener('load', registerGDScript, true);
+    }
+
+    document.addEventListener('load', registerGDScript, true);
+</script>
