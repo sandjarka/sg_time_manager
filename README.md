@@ -1,4 +1,4 @@
-# Time Manager
+# SG Time Manager
 
 A game clock, calendar and event scheduler for **Godot 4.4+**, with optional day/night lighting and sky effects. Version **0.9.0**.
 
