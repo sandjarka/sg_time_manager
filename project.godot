@@ -1,7 +1,27 @@
 ; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
 
 [application]
 
 config/name="sg_time_manager"
-config/icon="res://icon.svg"
 config/features=PackedStringArray("4.8")
+config/icon="res://icon.svg"
+
+[autoload]
+
+TimeManager="*uid://wxe6kng7q6nq"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/sg_time_manager/plugin.cfg")
+
+[time_manager]
+
+plugin/owned_autoload_entry="*res://addons/sg_time_manager/core/time_manager.gd"

@@ -27,3 +27,13 @@ Thumbs.db
 # GodotHub project metadata
 .godothub.json
 .godothub/
+
+# Local IDE and workspace settings
+/.idea/
+/.vs/
+/.vscode/
+/.local/
+/.zed/
+
+# Temporary ignored
+/demo/
